@@ -32,6 +32,7 @@ const motionComponent = (tag: string) => React.forwardRef<HTMLElement, MockMotio
 );
 
 vi.mock("motion/react", () => ({
+  AnimatePresence: ({ children }: { children?: React.ReactNode }) => children,
   motion: new Proxy({}, { get: (_target, tag: string) => motionComponent(tag) }),
   useReducedMotion: () => false,
   useMotionValue: (initial: number) => ({ get: () => initial, set: vi.fn() }),

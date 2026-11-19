@@ -14,9 +14,9 @@ export function Navigation() {
 
   return (
     <header className="site-nav">
-      <Link href="#top" className="wordmark" aria-label="Personal Creative Archive, home">
-        <span>PCA</span>
-        <small>Since 2016</small>
+      <Link href="#top" className="wordmark" aria-label="Mahesh portfolio, home">
+        <span>Mahesh</span>
+        <small>Portfolio</small>
       </Link>
       <button
         type="button"
@@ -28,8 +28,7 @@ export function Navigation() {
         {open ? "Close" : "Menu"}
       </button>
       <nav id="primary-navigation" className={open ? "nav-links is-open" : "nav-links"} aria-label="Primary navigation">
-        <Link href="#archive" onClick={() => setOpen(false)}>Archive</Link>
-        <Link href="#index" onClick={() => setOpen(false)}>Index</Link>
+        <Link href="#work" onClick={() => setOpen(false)}>Work</Link>
         <Link href="#about" onClick={() => setOpen(false)}>About</Link>
         <Link href="#contact" onClick={() => setOpen(false)}>Contact</Link>
       </nav>

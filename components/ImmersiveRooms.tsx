@@ -71,16 +71,13 @@ export function StoryPhoneExhibit() {
             className={active === index ? "is-active" : ""}
             onClick={() => setActive(index)}
           >
-            <span>0{index + 1}</span>
             <strong>{item.title}</strong>
-            <small>{item.tone}</small>
           </button>
         ))}
       </div>
 
       <div className="phone-plinth">
         <div className="phone-copy">
-          <span>Udgamreads · Story reader</span>
           <h3>{story.title}</h3>
           <p>Swipe, drag, or use the controls to move through the original continuous composition.</p>
         </div>
@@ -88,7 +85,7 @@ export function StoryPhoneExhibit() {
         <div className="phone-stage">
           <div className="glide-prompt">
             <button type="button" onClick={() => glide(-1)} aria-label="Move backward through story">←</button>
-            <strong>Glide through the story</strong>
+            <strong>Browse the story</strong>
             <button type="button" onClick={() => glide(1)} aria-label="Move forward through story">→</button>
           </div>
           <div className="device-shell">
@@ -124,14 +121,13 @@ export function StoryPhoneExhibit() {
             </div>
             <div className="story-progress" aria-hidden="true"><i style={{ transform: `scaleX(${Math.max(progress, 0.025)})` }} /></div>
           </div>
-          <span className="phone-instruction">Swipe, drag, or use the arrow buttons · {Math.round(progress * 100)}%</span>
         </div>
       </div>
     </div>
   );
 }
 
-type Poster = { src: string; title: string; note: string };
+type Poster = { src: string; title: string };
 
 function TiltPoster({ poster, index }: { poster: Poster; index: number }) {
   const reduceMotion = useReducedMotion();
@@ -157,23 +153,22 @@ function TiltPoster({ poster, index }: { poster: Poster; index: number }) {
     >
       <div className="poster-atmosphere" aria-hidden="true" />
       <Image src={asset(poster.src)} alt={`${poster.title} illustrated poster`} fill sizes="(max-width: 768px) 82vw, 30vw" />
-      <div className="living-poster-caption"><span>0{index + 1}</span><strong>{poster.title}</strong><small>{poster.note}</small></div>
+      <div className="living-poster-caption"><strong>{poster.title}</strong></div>
     </motion.article>
   );
 }
 
 export function LivingPosters() {
   const posters: Poster[] = [
-    { src: "Posters/Einstein_Poster 1.png", title: "Einstein", note: "Cosmos / energy / curiosity" },
-    { src: "Posters/Oppie_Final copy 2 1.png", title: "Oppenheimer", note: "Portrait / atom / aftermath" },
-    { src: "Posters/batman9 1.png", title: "Batman", note: "Mask / myth / city" },
+    { src: "Posters/Einstein_Poster 1.png", title: "Einstein" },
+    { src: "Posters/Oppie_Final copy 2 1.png", title: "Oppenheimer" },
+    { src: "Posters/batman9 1.png", title: "Batman" },
   ];
 
   return (
     <div className="living-poster-stage">
       <div className="poster-haze" aria-hidden="true" />
       {posters.map((poster, index) => <TiltPoster key={poster.src} poster={poster} index={index} />)}
-      <p className="poster-motion-note">Move across a poster for restrained depth. Original artwork remains uncropped and unaltered.</p>
     </div>
   );
 }
@@ -203,9 +198,8 @@ export function SymbolArtifacts() {
         >
           <Image src={asset(symbol.src)} alt={`${symbol.name} exploratory symbol`} width={560} height={560} />
         </motion.div>
-        <span>Artifact {String(active + 1).padStart(2, "0")} / 07</span>
         <h3>{symbol.name}</h3>
-        <p>{symbol.form}. Concept label from the exploratory set.</p>
+        <p className="sr-only">{symbol.form}</p>
       </div>
       <div className="symbol-drawer" role="list" aria-label="Symbol artifacts">
         {symbolData.map((item, index) => (
@@ -217,13 +211,11 @@ export function SymbolArtifacts() {
             onMouseEnter={() => setActive(index)}
             aria-pressed={index === active}
           >
-            <span>{String(index + 1).padStart(2, "0")}</span>
             <Image src={asset(item.src)} alt="" width={72} height={72} />
             <strong>{item.name}</strong>
           </button>
         ))}
       </div>
-      <div className="exploration-stamp">Exploratory · Unselected</div>
     </div>
   );
 }
@@ -232,23 +224,19 @@ export function RestaurantConcepts() {
   return (
     <div className="restaurant-concepts">
       <div className="concept-heading">
-        <span>Physical-context studies</span>
-        <h3>How the graphics might enter the room.</h3>
-        <p>Code-built concept visualizations using the real campaign artwork. These are presentation studies—not photographs of produced installations.</p>
+        <h3>Design that belongs at the table.</h3>
+        <p>The real Fervor and SuperNaati artwork, placed where food stories naturally live.</p>
       </div>
       <div className="restaurant-scene">
         <div className="menu-object">
-          <span className="concept-label">Concept visualization · Menu folio</span>
-          <div className="menu-cover"><b>Fervor</b><small>Kitchen notes / sauces / stories</small></div>
+          <div className="menu-cover"><Image src={asset("Fervor/Sketch 1.png")} alt="Fervor sketchbook artwork in a restaurant menu" fill sizes="(max-width: 768px) 45vw, 24vw" /></div>
           <div className="menu-page"><Image src={asset("Fervor/post2.1 slide2 1.png")} alt="Fervor Green Goddess ingredient graphic placed into a concept menu" fill sizes="(max-width: 768px) 60vw, 24vw" /></div>
         </div>
         <div className="table-object">
-          <span className="concept-label">Concept visualization · Table card</span>
           <div className="table-card"><Image src={asset("SuperNaati/Lunch Language/slide3 1.png")} alt="SuperNaati Lunch Language graphic placed into a concept table card" fill sizes="(max-width: 768px) 60vw, 22vw" /></div>
           <div className="table-shadow" aria-hidden="true" />
         </div>
         <div className="wrap-object">
-          <span className="concept-label">Concept visualization · Printed wrap</span>
           <div className="food-wrap"><Image src={asset("SuperNaati/Egg Curry.png")} alt="SuperNaati Egg Curry artwork placed onto a concept printed wrap" fill sizes="(max-width: 768px) 80vw, 34vw" /></div>
         </div>
       </div>
@@ -272,7 +260,6 @@ export function ProductLab() {
   return (
     <div className="product-lab">
       <blockquote className="articled-motivation">
-        <span>Articled · original motivation</span>
         <p>“I wanted somewhere to express opinions without worrying about judgment.”</p>
       </blockquote>
       <div className="trace-console">
@@ -282,12 +269,11 @@ export function ProductLab() {
           </motion.div>
         </div>
         <div className="trace-steps">
-          <span>Trace · interaction sequence</span>
           <h3>{label}</h3>
           <div role="tablist" aria-label="Trace product journey">
             {productScreens.map((item, index) => (
               <button key={item.src} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)}>
-                <span>{String(index + 1).padStart(2, "0")}</span>{item.label}
+                {item.label}
               </button>
             ))}
           </div>
@@ -307,9 +293,18 @@ const publicationImages = [
 
 export function GraphicNovelExhibit() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
   const current = publicationImages[active];
+
+  useEffect(() => {
+    if (paused || reduceMotion) return;
+    const timer = window.setInterval(() => setActive((value) => (value + 1) % publicationImages.length), 4200);
+    return () => window.clearInterval(timer);
+  }, [paused, reduceMotion]);
+
   return (
-    <div className="novel-exhibit">
+    <div className="novel-exhibit" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
       <div className="book-stage">
         <div className="book-object">
           <div className="book-pages" aria-hidden="true" />
@@ -317,17 +312,14 @@ export function GraphicNovelExhibit() {
             <Image src={asset(`Modi 101/${current.src}`)} alt={`${current.label} from the graphic novel archive`} fill sizes="(max-width: 768px) 76vw, 39vw" />
           </motion.div>
         </div>
-        <span>Published object · documentary archive</span>
       </div>
       <div className="novel-evidence">
-        <span>Evidence surface</span>
         <h3>From published object to public visibility.</h3>
-        <p>The available photographs document the book in circulation. They are presented as evidence of visibility, never as personal endorsements.</p>
         <div className="evidence-selector" role="tablist" aria-label="Graphic novel evidence photographs">
           {publicationImages.map((item, index) => (
             <button key={item.src} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)}>
               <Image src={asset(`Modi 101/${item.src}`)} alt="" width={120} height={120} />
-              <span>{item.label}</span>
+              <span className="sr-only">{item.label}</span>
             </button>
           ))}
         </div>
@@ -340,32 +332,26 @@ export function LucioMonument() {
   const target = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target, offset: ["start end", "end start"] });
-  const titleY = useTransform(scrollYProgress, [0, .5, 1], reduceMotion ? [0, 0, 0] : [90, 0, -70]);
   const markScale = useTransform(scrollYProgress, [0, .48, 1], reduceMotion ? [1, 1, 1] : [.86, 1, 1.08]);
   const markRotate = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [-4, 4]);
 
   return (
     <div ref={target} className="lucio-monument">
       <div className="lucio-monument-stage">
-        <motion.div className="lucio-giant-type" style={{ y: titleY }}>LUCIO</motion.div>
         <motion.div className="lucio-giant-mark" style={{ scale: markScale, rotate: markRotate }}>
-          <Image src={asset("Lucio/Lucio-Dark 1.png")} alt="Lucio identity mark" fill sizes="(max-width: 768px) 58vw, 28vw" />
+          <Image src={asset("Lucio/Lucio-Dark 2.png")} alt="Lucio identity mark" fill sizes="(max-width: 768px) 58vw, 28vw" />
         </motion.div>
         <p>Legal intelligence<br />that keeps up.</p>
-        <span>Founding identity · Early system</span>
       </div>
 
       <div className="lucio-gallery">
         <div className="lucio-gallery-item lucio-gallery-banner">
-          <span>01 · Environmental-scale mockup</span>
           <Image src={asset("Lucio/Construction Banner Mockup.png")} alt="Lucio construction banner mockup" fill sizes="100vw" />
         </div>
         <div className="lucio-gallery-item lucio-gallery-wordmark">
-          <span>02 · Wordmark</span>
           <Image src={asset("Lucio/Lucio Logo Text Dark 1.png")} alt="Lucio wordmark" width={1086} height={422} />
         </div>
         <div className="lucio-gallery-item lucio-gallery-tote">
-          <span>03 · Branded object mockup</span>
           <Image src={asset("Lucio/Tote Bag.png")} alt="Lucio identity on a tote bag mockup" fill sizes="(max-width: 768px) 90vw, 58vw" />
         </div>
       </div>

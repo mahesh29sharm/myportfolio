@@ -4,10 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:personal": "next dev",
+    "dev:studio": "next dev apps/ur-studio",
     "build": "next build --webpack",
+    "build:personal": "next build --webpack",
+    "build:studio": "next build apps/ur-studio --webpack",
     "start": "next start",
+    "start:studio": "next start apps/ur-studio",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "typecheck:studio": "tsc --noEmit -p apps/ur-studio/tsconfig.json"
   },
   "dependencies": {
     "motion": "latest",

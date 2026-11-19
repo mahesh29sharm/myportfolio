@@ -8,13 +8,9 @@ type SectionHeaderProps = {
   light?: boolean;
 };
 
-export function SectionHeader({ number, title, eyebrow, children, light = false }: SectionHeaderProps) {
+export function SectionHeader({ title, children, light = false }: SectionHeaderProps) {
   return (
     <div className={`section-head ${light ? "section-head--light" : ""}`}>
-      <Reveal className="section-kicker">
-        <span>{number}</span>
-        <span>{eyebrow}</span>
-      </Reveal>
       <Reveal delay={0.04}>
         <h2 className="section-title">{title}</h2>
       </Reveal>

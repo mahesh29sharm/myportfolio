@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "A Personal Creative Archive",
-  description: "Stories, symbols, systems, and things built since 2016.",
+  title: "Mahesh — Designer & Builder",
+  description: "Visual stories, identities, and digital products by Mahesh.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

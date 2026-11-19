@@ -30,7 +30,6 @@ export function CollectionSections() {
         </SectionHeader>
         <LivingPosters />
         <Reveal className="object-table">
-          <p>Objects from the archive</p>
           <div className="folder-strip">
             {["Posters/Folder.png", "Posters/Folder-1.png", "Posters/Folder-2.png"].map((src, index) => (
               <Image key={src} src={asset(src)} alt={`Poster presentation folder ${index + 1}`} width={4096} height={3072} sizes="(max-width: 768px) 70vw, 31vw" />
@@ -60,10 +59,6 @@ export function CollectionSections() {
                   height={758}
                   sizes="(max-width: 768px) 100vw, 94vw"
                 />
-                <figcaption>
-                  <span>Sketchbook study</span>
-                  <p>Dishes, plating, and menu ideas taking shape on paper.</p>
-                </figcaption>
               </figure>
             </Reveal>
             <Reveal className="fervor-plated-sketch">
@@ -130,7 +125,7 @@ export function CollectionSections() {
           <p>Founding design means giving a young company a visual center before the rest of the system exists. I shaped Lucio’s early identity and its first creative assets.</p>
         </SectionHeader>
         <LucioMonument />
-        <div className="lucio-copy lucio-milestone"><span>Later company milestone</span><p>Lucio went on to report a $5 million fundraise.</p><small>The identity work and fundraise are presented as parts of the same company timeline, not as cause and effect.</small></div>
+        <div className="lucio-copy lucio-milestone"><p>Lucio went on to report a $5 million fundraise.</p></div>
       </section>
     </>
   );
