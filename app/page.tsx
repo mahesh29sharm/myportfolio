@@ -21,17 +21,40 @@ export default function Home() {
 
       <section className="reference-hero" aria-labelledby="hero-title">
         <div className="reference-portrait" aria-label="Mahesh and Vi">
-          <div className="reference-photo">
-            <Image src={asset("me/WhatsApp Image 2026-11-03 at 12.14.44.jpeg")} alt="Mahesh smiling on a train journey" fill priority sizes="(max-width: 760px) 36vw, 18vw" />
+          <div className="reference-memories" aria-label="A few photographs from Mahesh's life and work">
+            <figure className="memory-photo memory-photo-train">
+              <Image src={asset("me/WhatsApp Image 2026-11-03 at 12.14.44.jpeg")} alt="Mahesh standing in the doorway of a red train" fill loading="eager" sizes="(max-width: 800px) 24vw, 10vw" />
+              <figcaption>the scenic route</figcaption>
+            </figure>
+            <figure className="memory-photo memory-photo-desk">
+              <Image src={asset("me/WhatsApp Image 2026-11-03 at 12.12.33.jpeg")} alt="Mahesh's desk with plants, books, toys, and a laptop" fill loading="eager" sizes="(max-width: 800px) 42vw, 19vw" />
+              <figcaption>where ideas pile up</figcaption>
+            </figure>
+            <figure className="memory-photo memory-photo-bike">
+              <Image src={asset("me/New/WhatsApp_Image_2026-11-25_at_12.49.07.jpg")} alt="A hand-drawn character riding a bicycle through a sunlit park" fill loading="eager" sizes="(max-width: 800px) 24vw, 10vw" />
+              <figcaption>always in motion</figcaption>
+            </figure>
+            <figure className="memory-photo memory-photo-cat">
+              <Image src={asset("me/New/WhatsApp_Image_2026-11-25_at_12.49.10 2.jpg")} alt="A large illustrated orange cat draped over a city auto rickshaw" fill loading="eager" sizes="(max-width: 800px) 24vw, 10vw" />
+              <figcaption>city characters</figcaption>
+            </figure>
+            <figure className="memory-photo memory-photo-lake">
+              <Image src={asset("me/New/WhatsApp_Image_2026-11-25_at_12.49.12.jpg")} alt="An illustrated purple lake creature rising from the water" fill loading="eager" sizes="(max-width: 800px) 42vw, 18vw" />
+              <figcaption>ordinary, until it isn’t</figcaption>
+            </figure>
+            <figure className="memory-photo memory-photo-fish">
+              <Image src={asset("me/New/WhatsApp_Image_2026-11-25_at_12.49.11_(1).jpg")} alt="A blue illustrated whale floating above a neighbourhood street" fill loading="eager" sizes="(max-width: 800px) 22vw, 9vw" />
+              <figcaption>fish in the sky</figcaption>
+            </figure>
           </div>
-          <div className="life-photo life-photo-table">
-            <Image src={asset("me/WhatsApp Image 2026-11-03 at 12.12.33.jpeg")} alt="Mahesh's desk with plants, books, toys, and a laptop" fill priority sizes="(max-width: 760px) 42vw, 19vw" />
-          </div>
-          <div className="life-photo life-photo-lego">
-            <Image src={asset("me/WhatsApp Image 2026-11-03 at 12.09.16.jpeg")} alt="A playful photograph of Lego characters" fill priority sizes="(max-width: 760px) 30vw, 14vw" />
-          </div>
-          <Image className="reference-illustration" src="/archive/mahesh-vi-hero.png" alt="Illustration of Mahesh with his cat Vi" width={1366} height={1151} priority sizes="(max-width: 760px) 94vw, 52vw" />
-          <p className="vi-note">Supervised by Vi</p>
+          <Image className="reference-illustration" src="/archive/mahesh-vi-hero.png" alt="Illustration of Mahesh with his cat Vi" width={1366} height={1151} preload sizes="(max-width: 800px) 94vw, 48vw" />
+          <p className="vi-note">
+            Supervised by Vi
+            <svg className="vi-arrow" viewBox="0 0 94 82" aria-hidden="true">
+              <path d="M86 6C65 9 43 21 32 39C26 49 24 60 27 70" />
+              <path d="M17 61L27 72L39 62" />
+            </svg>
+          </p>
         </div>
 
         <div className="reference-intro">
