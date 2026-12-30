@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 import { asset } from "@/lib/archive";
+import { getWhatsAppContactHref } from "@/lib/whatsapp";
 
 const projects = [
   { title: "Visual Storytelling", discipline: "The Multiverse of Shree Ram", cover: "Multiverse of Shree Ram/slice1.png", fit: "contain", mount: "#1d1213", href: "/work/visual-storytelling" },
@@ -15,6 +16,8 @@ const projects = [
 ] as const;
 
 export default function Home() {
+  const whatsAppHref = getWhatsAppContactHref();
+
   return (
     <main id="top" className="reference-home">
       <Navigation />
@@ -110,7 +113,11 @@ export default function Home() {
         <h2>Let’s build something<br />meaningful together?</h2>
         <p>Available for creative collaborations and ambitious digital projects.</p>
         <a className="reference-email" href="mailto:mahesh29sharm@gmail.com">mahesh29sharm@gmail.com</a>
-        <a className="reference-button" href="mailto:mahesh29sharm@gmail.com">Start a conversation</a>
+        {whatsAppHref ? (
+          <a className="reference-button" href={whatsAppHref} rel="nofollow noreferrer">Message me on WhatsApp</a>
+        ) : (
+          <a className="reference-button" href="mailto:mahesh29sharm@gmail.com">Start a conversation</a>
+        )}
       </footer>
     </main>
   );
